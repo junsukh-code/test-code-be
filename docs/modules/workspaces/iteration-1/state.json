@@ -1,0 +1,63 @@
+{
+  "feature": "Workspace invitations with collaborator system and permissions",
+  "workflow": "fullstack",
+  "module": "workspaces",
+  "iteration": "iteration-1",
+  "complexity": "moderate",
+  "currentPhase": 1,
+  "config": {
+    "fullstack": true,
+    "design": "none",
+    "designUrl": null,
+    "technicalPoc": false,
+    "phases": {
+      "testing": { "enabled": false },
+      "refactoring": { "enabled": false },
+      "uxReview": { "enabled": false },
+      "simulation": { "enabled": false },
+      "documentation": { "enabled": false }
+    }
+  },
+  "orchestration": {
+    "docsRoot": "/Users/91juhwang/Desktop/test-code-backend/docs/modules/workspaces/iteration-1",
+    "sourcePlanPath": null,
+    "contract": { "sourceOfTruth": null, "summary": null },
+    "codeMap": null,
+    "harnessPlan": null,
+    "contextPacks": { "backend": null, "frontend": null }
+  },
+  "conventions": null,
+  "repos": {
+    "backend": {
+      "path": "/Users/91juhwang/Desktop/test-code-backend",
+      "baseline": { "build": "passed", "typecheck": "passed", "notes": [] },
+      "commands": { "build": "npm run build", "lint": null, "typecheck": "npx tsc --noEmit", "test": null, "e2e": null, "contractValidate": null, "contractGenerate": null },
+      "conventions": {
+        "source": ["CLAUDE.md", "AGENTS.md"],
+        "techStack": { "orm": "MikroORM 7", "framework": "NestJS 11", "auth": "Bearer tokens + argon2 + JWT", "ids": "BigInt auto-increment", "other": [] },
+        "moduleStructure": "src/modules/<feature>/{entities,dto,guards,types,<feature>.controller.ts,<feature>.service.ts,<feature>.module.ts}",
+        "rules": ["Never return raw entities", "No cross-module internal imports", "Use NestJS built-in HTTP exceptions", "Wrap multi-entity writes in transaction", "kebab-case files, PascalCase classes, snake_case DB"]
+      }
+    },
+    "frontend": {
+      "path": "/Users/91juhwang/Desktop/test-code-frontend",
+      "baseline": { "build": "passed", "typecheck": "passed", "notes": [] },
+      "commands": { "build": "npm run build", "lint": null, "typecheck": "npx tsc --noEmit", "test": null, "e2e": null, "contractValidate": null, "contractGenerate": null },
+      "conventions": {
+        "source": ["CLAUDE.md"],
+        "techStack": { "framework": "Next.js 16 (App Router), React 19", "styling": "Tailwind CSS v4", "stateManagement": "Zustand + React Query", "other": [] },
+        "moduleStructure": "FSD: _shared → _entities → _features → _widgets → pages",
+        "rules": ["No inline styles — Tailwind only", "No any types", "Pure client-side SPA"]
+      }
+    }
+  },
+  "verificationChecklist": [],
+  "definitionOfDone": [],
+  "e2eVideos": [],
+  "simulationResults": [],
+  "phases": {
+    "0": { "status": "completed" },
+    "1": { "status": "completed", "agent": "plan", "model": "opus" }
+  },
+  "errors": []
+}

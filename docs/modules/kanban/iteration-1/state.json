@@ -1,0 +1,209 @@
+{
+  "feature": "Trello-like kanban board with user management, RBAC, and admin panel",
+  "workflow": "fullstack",
+  "module": "kanban",
+  "iteration": "iteration-1",
+  "complexity": "complex",
+  "currentPhase": 1,
+  "config": {
+    "fullstack": true,
+    "design": "none",
+    "designUrl": null,
+    "technicalPoc": false,
+    "phases": {
+      "testing": {
+        "enabled": false,
+        "testingGuide": false,
+        "testCases": false,
+        "e2eTests": false,
+        "backendIntegrationTests": false,
+        "aiEvaluation": false
+      },
+      "refactoring": {
+        "enabled": false
+      },
+      "uxReview": {
+        "enabled": false
+      },
+      "simulation": {
+        "enabled": false
+      },
+      "documentation": {
+        "enabled": false
+      }
+    }
+  },
+  "orchestration": {
+    "docsRoot": "/Users/91juhwang/Desktop/test-code-backend/docs/modules/kanban/iteration-1",
+    "sourcePlanPath": null,
+    "contract": {
+      "sourceOfTruth": null,
+      "summary": null
+    },
+    "codeMap": null,
+    "harnessPlan": null,
+    "contextPacks": {
+      "backend": null,
+      "frontend": null
+    }
+  },
+  "conventions": null,
+  "repos": {
+    "backend": {
+      "path": "/Users/91juhwang/Desktop/test-code-backend",
+      "baseline": {
+        "build": "skipped",
+        "typecheck": "skipped",
+        "notes": [
+          "Fresh project \u2014 no existing build"
+        ]
+      },
+      "commands": {
+        "build": "npm run build",
+        "lint": "npm run lint",
+        "typecheck": "npx tsc --noEmit",
+        "test": "npx vitest run",
+        "e2e": null,
+        "contractValidate": null,
+        "contractGenerate": null
+      },
+      "conventions": {
+        "source": [
+          "CLAUDE.md",
+          "AGENTS.md"
+        ],
+        "techStack": {
+          "orm": "MikroORM 7",
+          "framework": "NestJS 11",
+          "styling": null,
+          "stateManagement": null,
+          "uiKit": null,
+          "testing": "Vitest (E2E + unit, 90/85/80/90 coverage thresholds)",
+          "auth": "Bearer tokens + argon2 (OWASP params) + separate access/refresh JWT secrets",
+          "ids": "BigInt auto-increment",
+          "other": [
+            "BullMQ on dedicated Redis for background jobs",
+            "Selective CQRS for complex orchestration",
+            "Soft delete via MikroORM @Filter",
+            "URI-based API versioning (/v1/)",
+            "Partial unique indexes for soft delete + unique constraints",
+            "Async email via BullMQ workers only",
+            "ConfigService instead of process.env"
+          ]
+        },
+        "moduleStructure": "src/modules/<feature>/{entities,dto,guards,types,repositories,<feature>.controller.ts,<feature>.service.ts,<feature>.module.ts}",
+        "rules": [
+          "Never return raw entities \u2014 always map to response DTOs",
+          "No cross-module internal imports \u2014 import via module exports only",
+          "Use NestJS built-in HTTP exceptions (NotFoundException, ConflictException, etc.)",
+          "Wrap multi-entity writes in a single transaction",
+          "Validate untrusted HTTP input via DTOs + ValidationPipe",
+          "Email fields: toLowerCase().trim()",
+          "Passwords hashed by entity lifecycle hook, never in services",
+          "No any types \u2014 fix root cause",
+          "Never commit without explicit human approval",
+          "kebab-case files, PascalCase classes, snake_case DB tables/columns, camelCase entity properties"
+        ]
+      }
+    },
+    "frontend": {
+      "path": "/Users/91juhwang/Desktop/test-code-frontend",
+      "baseline": {
+        "build": "skipped",
+        "typecheck": "skipped",
+        "notes": [
+          "Fresh project \u2014 no existing build"
+        ]
+      },
+      "commands": {
+        "build": "npm run build",
+        "lint": "npm run lint",
+        "typecheck": "npx tsc --noEmit",
+        "test": "npx vitest run",
+        "e2e": null,
+        "contractValidate": null,
+        "contractGenerate": null
+      },
+      "conventions": {
+        "source": [
+          "CLAUDE.md"
+        ],
+        "techStack": {
+          "orm": null,
+          "framework": "Next.js 16 (App Router), React 19",
+          "styling": "Tailwind CSS v4",
+          "stateManagement": "Zustand (UI + auth) + React Query (server)",
+          "uiKit": "@fohlio/ui-kit (re-exported via @shared/ui)",
+          "testing": "Vitest 4",
+          "auth": "Bearer token in memory + refresh rotation",
+          "ids": null,
+          "other": [
+            "MUI icons (@mui/icons-material)",
+            "react-i18next for i18n (6 languages)",
+            "Pure client-side SPA \u2014 no server actions",
+            "REST via typed fetch client + React Query"
+          ]
+        },
+        "moduleStructure": "FSD: _shared \u2192 _entities \u2192 _features \u2192 _widgets \u2192 pages. Import aliases: @shared/*, @entities/*, @features/*, @widgets/*",
+        "rules": [
+          "Use ui-kit components from @shared/ui \u2014 never build custom buttons/modals/inputs",
+          "Use CSS variable tokens for colors \u2014 never hardcode hex values",
+          "Use Tailwind spacing tokens (gap-2, p-4, etc.)",
+          "Use MUI icons \u2014 no inline SVGs",
+          "No any types",
+          "No inline styles \u2014 use Tailwind classes",
+          "No server-side logic \u2014 pure client-side SPA",
+          "i18n for all user-visible strings via t() from react-i18next",
+          "FSD rules are strict \u2014 respect layer import boundaries",
+          "Never commit without explicit user approval"
+        ]
+      }
+    }
+  },
+  "verificationChecklist": [],
+  "definitionOfDone": [],
+  "e2eVideos": [],
+  "simulationResults": [],
+  "phases": {
+    "0": {
+      "status": "completed"
+    },
+    "1": {
+      "status": "completed",
+      "agent": "plan",
+      "model": "opus",
+      "deliverables": [
+        "docs/modules/kanban/iteration-1/architecture.md",
+        "docs/modules/kanban/iteration-1/ac.md"
+      ],
+      "decisions": [
+        "MikroORM 7 with better-sqlite3 (per AGENTS.md conventions)",
+        "Next.js 16 App Router pure SPA (per CLAUDE.md conventions)",
+        "@dnd-kit for drag-and-drop (ADR-005)",
+        "Gap-based position ordering (ADR-003)",
+        "Single refresh token per user (ADR-002)",
+        "Minimal @shared/ui bootstrap (ADR-007)"
+      ],
+      "handoff": {
+        "to": "backend-engineer",
+        "mustRead": [
+          "docs/modules/kanban/iteration-1/architecture.md",
+          "docs/modules/kanban/iteration-1/ac.md",
+          "AGENTS.md"
+        ],
+        "openQuestions": [],
+        "warnings": [
+          "No Redis/BullMQ \u2014 skip background job infrastructure for this project",
+          "SQLite limitations: no concurrent writes, no real BIGINT (stored as INTEGER)"
+        ],
+        "instructions": [
+          "Follow AGENTS.md module structure exactly",
+          "Use argon2 for password hashing via entity lifecycle hook",
+          "All endpoints under /v1/ prefix",
+          "Seed admin@kanban.com/Admin123! and user@kanban.com/User123!"
+        ]
+      }
+    }
+  },
+  "errors": []
+}
